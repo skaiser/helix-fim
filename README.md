@@ -1,5 +1,7 @@
 # helix-fim
 
+Note: This repo is a mirror of https://gitlab.com/theinfinite3/helix-fim
+
 A small language server that gives [Helix](https://helix-editor.com) local code completions from
 [llama.cpp](https://github.com/ggml-org/llama.cpp)'s `llama-server` (directly or behind
 [llama-swap](https://github.com/mostlygeek/llama-swap)), using its fill-in-the-middle endpoint `/infill`.
@@ -21,7 +23,7 @@ appears as **one entry in the normal completion menu**, next to gopls' entries.
 Needs Go ≥ 1.22 (OpenBSD: `doas pkg_add go git`).
 
 ```sh
-git clone git@gitlab.com:theinfinite3/helix-fim.git
+git clone https://gitlab.com/theinfinite3/helix-fim.git
 cd helix-fim
 go build -trimpath -ldflags "-s -w -X gitlab.com/theinfinite3/helix-fim/internal/server.Version=$(git describe --always --dirty)" -o ~/bin/helix-fim .
 helix-fim -version
@@ -34,7 +36,7 @@ helix-fim -version
 Any `llama-server` serving a FIM-capable model (Qwen2.5-Coder, Qwen3-Coder, Codestral, …). Check it once:
 
 ```sh
-curl -s http://10.0.20.94:8000/infill -H 'Content-Type: application/json' \
+curl -s http://primary-host:8000/infill -H 'Content-Type: application/json' \
   -d '{"model":"p40/fim","input_prefix":"package main\n\nfunc main() {\n","input_suffix":"\n}\n","prompt":"\tx := ","n_predict":16}'
 ```
 
@@ -52,8 +54,8 @@ command = "helix-fim"
 
 [language-server.helix-fim.config]
 endpoints = [
-  { name = "rtx", url = "http://10.0.20.94:8000", model = "fim" },
-  { name = "p40", url = "http://10.0.20.91:8000", model = "p40/fim" },
+  { name = "primary", url = "http://primary-host:8000", model = "fim" },
+  { name = "fallback", url = "http://fallback-host:8000", model = "fim" },
 ]
 
 [[language]]
