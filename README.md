@@ -35,7 +35,7 @@ Any `llama-server` serving a FIM-capable model (Qwen2.5-Coder, Qwen3-Coder, Code
 
 ```sh
 curl -s http://10.0.20.94:8000/infill -H 'Content-Type: application/json' \
-  -d '{"model":"fim","input_prefix":"package main\n\nfunc main() {\n","input_suffix":"\n}\n","prompt":"\tx := ","n_predict":16}'
+  -d '{"model":"p40/fim","input_prefix":"package main\n\nfunc main() {\n","input_suffix":"\n}\n","prompt":"\tx := ","n_predict":16}'
 ```
 
 A JSON reply with `"content"` holding code means it works. `--cache-reuse 256` on the llama-server command line
@@ -129,3 +129,7 @@ go vet ./...
 go test -race ./...
 GOOS=openbsd GOARCH=amd64 go build -o /dev/null .   # cross-compile check
 ```
+
+## License
+
+Apache-2.0 — see `LICENSE`.
